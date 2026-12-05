@@ -1,4 +1,5 @@
 import './App.css'
+import DashboardHeader from './DashboardHeader'
 import StatBadge from './StatBadge'
 import StudentCard from './StudentCard'
 
@@ -74,7 +75,7 @@ function App() {
 
   return (
     <>
-      <h1>Student Dashboard</h1>
+      <DashboardHeader title="Student Dashboard" tagline="Track students, courses and results in one place"></DashboardHeader>
       <div className="statRow">
         <StatBadge label="Total Students" value={students.length}></StatBadge>
         <StatBadge label="Semester" value="Fall 26-27"></StatBadge>
