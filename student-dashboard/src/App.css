@@ -1,0 +1,12 @@
+:root {
+  --primary-color: #1e3a8a;
+  --secondary-color: #f1f5f9;
+  --text-color: #0f172a;
+  --card-bg: #ffffff;
+  --font-size-sm: 14px;
+  --font-size-md: 18px;
+  --font-size-lg: 32px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --radius: 10px;
+}
