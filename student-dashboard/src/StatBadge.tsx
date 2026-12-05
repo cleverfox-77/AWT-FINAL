@@ -1,4 +1,5 @@
 import './App.css'
+import PropTypes from 'prop-types'
 
 interface statBadgeProp {
     label: string,
@@ -12,4 +13,9 @@ export default function StatBadge({ label, value }: statBadgeProp) {
             <span className="statValue">{value}</span>
         </div>
     )
+}
+
+StatBadge.propTypes = {
+    label: PropTypes.string.isRequired,
+    value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
 }

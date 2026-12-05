@@ -1,4 +1,5 @@
 import './App.css'
+import PropTypes from 'prop-types'
 
 interface dashboardHeaderProp {
     title: string,
@@ -18,4 +19,9 @@ export default function DashboardHeader({ title, tagline }: dashboardHeaderProp)
             </nav>
         </header>
     )
+}
+
+DashboardHeader.propTypes = {
+    title: PropTypes.string.isRequired,
+    tagline: PropTypes.string.isRequired,
 }
