@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import './App.css'
 import DashboardHeader from './DashboardHeader'
 import StatBadge from './StatBadge'
@@ -70,8 +71,20 @@ const stu4: Student = {
   ],
 }
 
+const initialStudents: Student[] = [stu1, stu2, stu3, stu4]
+
 function App() {
-  const students: Student[] = [stu1, stu2, stu3, stu4]
+  const [students, setStudents] = useState<Student[]>([])
+  const [loading, setLoading] = useState<boolean>(true)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setStudents(initialStudents)
+      setLoading(false)
+    }, 1500)
+
+    return () => clearTimeout(timer)
+  }, [])
 
   return (
     <>
@@ -80,13 +93,22 @@ function App() {
         <StatBadge label="Total Students" value={students.length}></StatBadge>
         <StatBadge label="Semester" value="Fall 26-27"></StatBadge>
       </div>
-      <div className="cardList">
-        {
-          students.map((s, index) => (
-            <StudentCard key={index} name={s.name} id={s.id} avatar={s.avatar} gpa={s.gpa} major={s.major} credits={s.credits} courses={s.courses}></StudentCard>
-          ))
-        }
-      </div>
+      {
+        loading ? (
+          <div className="loadingBox">
+            <div className="spinner"></div>
+            <p>Loading students...</p>
+          </div>
+        ) : (
+          <div className="cardList">
+            {
+              students.map((s) => (
+                <StudentCard key={s.id} name={s.name} id={s.id} avatar={s.avatar} gpa={s.gpa} major={s.major} credits={s.credits} courses={s.courses}></StudentCard>
+              ))
+            }
+          </div>
+        )
+      }
     </>
   )
 }
