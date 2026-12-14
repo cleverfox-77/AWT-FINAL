@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import DashboardHeader from './DashboardHeader'
 import SearchBar from './SearchBar'
+import SortControls from './SortControls'
 import StatBadge from './StatBadge'
 import StudentCard from './StudentCard'
 
@@ -79,6 +80,7 @@ function App() {
   const [loading, setLoading] = useState<boolean>(true)
   const [searchQuery, setSearchQuery] = useState<string>("")
   const [favoriteIds, setFavoriteIds] = useState<string[]>([])
+  const [sortBy, setSortBy] = useState<string>("default")
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -102,6 +104,16 @@ function App() {
     s.major.toLowerCase().includes(searchQuery.toLowerCase())
   )
 
+  const displayedStudents = [...filteredStudents].sort((a, b) => {
+    if (sortBy === "name") {
+      return a.name.localeCompare(b.name)
+    }
+    if (sortBy === "gpa") {
+      return b.gpa - a.gpa
+    }
+    return 0
+  })
+
   useEffect(() => {
     document.title = `Dashboard — ${filteredStudents.length} ${filteredStudents.length === 1 ? "Student" : "Students"}`
   }, [filteredStudents.length])
@@ -115,6 +127,7 @@ function App() {
       </div>
       <div className="controlsRow">
         <SearchBar query={searchQuery} onQueryChange={setSearchQuery}></SearchBar>
+        <SortControls sortBy={sortBy} onSortChange={setSortBy}></SortControls>
       </div>
       {
         loading ? (
@@ -122,12 +135,12 @@ function App() {
             <div className="spinner"></div>
             <p>Loading students...</p>
           </div>
-        ) : filteredStudents.length === 0 ? (
+        ) : displayedStudents.length === 0 ? (
           <p className="emptyMessage">No students found.</p>
         ) : (
           <div className="cardList">
             {
-              filteredStudents.map((s) => (
+              displayedStudents.map((s) => (
                 <StudentCard key={s.id} name={s.name} id={s.id} avatar={s.avatar} gpa={s.gpa} major={s.major} credits={s.credits} courses={s.courses} isFavorite={favoriteIds.includes(s.id)} onToggleFavorite={handleToggleFavorite}></StudentCard>
               ))
             }

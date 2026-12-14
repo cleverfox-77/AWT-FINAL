@@ -187,3 +187,24 @@
   border-color: #d97706;
   color: #ffffff;
 }
+
+.sortControls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.sortButton {
+  padding: var(--spacing-sm) 12px;
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius);
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sortActive {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
