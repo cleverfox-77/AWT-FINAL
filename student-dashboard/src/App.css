@@ -128,3 +128,33 @@
     transform: rotate(360deg);
   }
 }
+
+.controlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-md);
+}
+
+.searchBar {
+  display: flex;
+  justify-content: center;
+}
+
+.searchInput {
+  width: 280px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius);
+  font-size: var(--font-size-sm);
+  color: var(--text-color);
+  background-color: var(--card-bg);
+}
+
+.emptyMessage {
+  padding: var(--spacing-md);
+  font-size: var(--font-size-md);
+  color: var(--text-color);
+}

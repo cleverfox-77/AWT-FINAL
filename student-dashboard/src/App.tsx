@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import DashboardHeader from './DashboardHeader'
+import SearchBar from './SearchBar'
 import StatBadge from './StatBadge'
 import StudentCard from './StudentCard'
 
@@ -76,6 +77,7 @@ const initialStudents: Student[] = [stu1, stu2, stu3, stu4]
 function App() {
   const [students, setStudents] = useState<Student[]>([])
   const [loading, setLoading] = useState<boolean>(true)
+  const [searchQuery, setSearchQuery] = useState<string>("")
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -86,6 +88,15 @@ function App() {
     return () => clearTimeout(timer)
   }, [])
 
+  const filteredStudents = students.filter((s) =>
+    s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    s.major.toLowerCase().includes(searchQuery.toLowerCase())
+  )
+
+  useEffect(() => {
+    document.title = `Dashboard — ${filteredStudents.length} ${filteredStudents.length === 1 ? "Student" : "Students"}`
+  }, [filteredStudents.length])
+
   return (
     <>
       <DashboardHeader title="Student Dashboard" tagline="Track students, courses and results in one place"></DashboardHeader>
@@ -93,16 +104,21 @@ function App() {
         <StatBadge label="Total Students" value={students.length}></StatBadge>
         <StatBadge label="Semester" value="Fall 26-27"></StatBadge>
       </div>
+      <div className="controlsRow">
+        <SearchBar query={searchQuery} onQueryChange={setSearchQuery}></SearchBar>
+      </div>
       {
         loading ? (
           <div className="loadingBox">
             <div className="spinner"></div>
             <p>Loading students...</p>
           </div>
+        ) : filteredStudents.length === 0 ? (
+          <p className="emptyMessage">No students found.</p>
         ) : (
           <div className="cardList">
             {
-              students.map((s) => (
+              filteredStudents.map((s) => (
                 <StudentCard key={s.id} name={s.name} id={s.id} avatar={s.avatar} gpa={s.gpa} major={s.major} credits={s.credits} courses={s.courses}></StudentCard>
               ))
             }
