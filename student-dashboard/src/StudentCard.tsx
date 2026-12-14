@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './App.css'
 import PropTypes from 'prop-types'
 import type { Course } from './App'
@@ -12,9 +13,18 @@ interface studentCardProp {
     major: string,
     credits: number,
     courses: Course[],
+    isFavorite: boolean,
+    onToggleFavorite: (studentId: string) => void,
 }
 
-export default function StudentCard({ name, id, avatar, gpa, major, credits, courses }: studentCardProp) {
+export default function StudentCard({ name, id, avatar, gpa, major, credits, courses, isFavorite, onToggleFavorite }: studentCardProp) {
+    const [isFav, setIsFav] = useState<boolean>(isFavorite)
+
+    function handleFavoriteClick() {
+        setIsFav(!isFav)
+        onToggleFavorite(id)
+    }
+
     return (
         <div className="studentCard">
             <img className="avatar" src={avatar} alt={name} />
@@ -32,6 +42,12 @@ export default function StudentCard({ name, id, avatar, gpa, major, credits, cou
                     ))
                 }
             </div>
+            <button
+                className={isFav ? "favButton favActive" : "favButton"}
+                onClick={handleFavoriteClick}
+            >
+                {isFav ? "★ Favorited" : "☆ Favorite"}
+            </button>
         </div>
     )
 }
@@ -49,4 +65,6 @@ StudentCard.propTypes = {
             color: PropTypes.string.isRequired,
         }).isRequired
     ).isRequired,
+    isFavorite: PropTypes.bool.isRequired,
+    onToggleFavorite: PropTypes.func.isRequired,
 }

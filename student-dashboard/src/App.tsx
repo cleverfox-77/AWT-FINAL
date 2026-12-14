@@ -78,6 +78,7 @@ function App() {
   const [students, setStudents] = useState<Student[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [searchQuery, setSearchQuery] = useState<string>("")
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([])
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -87,6 +88,14 @@ function App() {
 
     return () => clearTimeout(timer)
   }, [])
+
+  function handleToggleFavorite(studentId: string) {
+    setFavoriteIds((prev) =>
+      prev.includes(studentId)
+        ? prev.filter((item) => item !== studentId)
+        : [...prev, studentId]
+    )
+  }
 
   const filteredStudents = students.filter((s) =>
     s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -99,7 +108,7 @@ function App() {
 
   return (
     <>
-      <DashboardHeader title="Student Dashboard" tagline="Track students, courses and results in one place"></DashboardHeader>
+      <DashboardHeader title="Student Dashboard" tagline="Track students, courses and results in one place" favoriteCount={favoriteIds.length}></DashboardHeader>
       <div className="statRow">
         <StatBadge label="Total Students" value={students.length}></StatBadge>
         <StatBadge label="Semester" value="Fall 26-27"></StatBadge>
@@ -119,7 +128,7 @@ function App() {
           <div className="cardList">
             {
               filteredStudents.map((s) => (
-                <StudentCard key={s.id} name={s.name} id={s.id} avatar={s.avatar} gpa={s.gpa} major={s.major} credits={s.credits} courses={s.courses}></StudentCard>
+                <StudentCard key={s.id} name={s.name} id={s.id} avatar={s.avatar} gpa={s.gpa} major={s.major} credits={s.credits} courses={s.courses} isFavorite={favoriteIds.includes(s.id)} onToggleFavorite={handleToggleFavorite}></StudentCard>
               ))
             }
           </div>

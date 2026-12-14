@@ -158,3 +158,32 @@
   font-size: var(--font-size-md);
   color: var(--text-color);
 }
+
+.favoriteCount {
+  display: inline-block;
+  margin-top: var(--spacing-sm);
+  padding: 4px 12px;
+  border-radius: 20px;
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+}
+
+.favButton {
+  margin-top: var(--spacing-md);
+  padding: 6px 14px;
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius);
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.favActive {
+  background-color: #f59e0b;
+  border-color: #d97706;
+  color: #ffffff;
+}
