@@ -11,6 +11,7 @@ export default function UniversitiesPage() {
     const [universities, setUniversities] = useState<University[]>([])
     const [loading, setLoading] = useState<boolean>(true)
     const [errors, setErrors] = useState<string[]>([])
+    const [actionErrors, setActionErrors] = useState<string[]>([])
     const [isUnauthorized, setIsUnauthorized] = useState<boolean>(false)
     const [keyword, setKeyword] = useState<string>("")
 
@@ -74,11 +75,56 @@ export default function UniversitiesPage() {
         fetchUniversities(keyword)
     }
 
+    async function handleToggleActive(university: University) {
+        setActionErrors([])
+        const endpoint = university.isActive ? "deactivate" : "activate"
+
+        try {
+            const response = await axios.patch<University>(
+                `${API_BASE_URL}/universities/${university.id}/${endpoint}`,
+                {},
+                getAuthHeaders(),
+            )
+            setUniversities((prev) =>
+                prev.map((item) =>
+                    item.id === university.id ? response.data : item,
+                ),
+            )
+        } catch (error) {
+            setActionErrors(extractErrorMessages(error))
+        }
+    }
+
+    async function handleDelete(id: string) {
+        if (!window.confirm("Delete this university?")) {
+            return
+        }
+        setActionErrors([])
+
+        try {
+            await axios.delete(
+                `${API_BASE_URL}/universities/${id}`,
+                getAuthHeaders(),
+            )
+            setUniversities((prev) => prev.filter((item) => item.id !== id))
+        } catch (error) {
+            setActionErrors(extractErrorMessages(error))
+        }
+    }
+
     const countries = Array.from(new Set(universities.map((u) => u.country)))
 
     return (
         <div>
-            <h1 className="text-2xl font-bold mb-4">Universities</h1>
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+                <h1 className="text-2xl font-bold">Universities</h1>
+                <Link
+                    href="/universities/new"
+                    className="bg-black text-white px-4 py-2 rounded text-sm"
+                >
+                    Add University
+                </Link>
+            </div>
             <form onSubmit={handleSearch} className="flex flex-wrap gap-2 mb-4">
                 <input
                     type="text"
@@ -113,6 +159,17 @@ export default function UniversitiesPage() {
                 ) : null
             }
             {
+                actionErrors.length > 0 ? (
+                    <div className="border border-red-600 text-red-700 p-4 rounded mb-4">
+                        {
+                            actionErrors.map((err, index) => (
+                                <p key={index}>{err}</p>
+                            ))
+                        }
+                    </div>
+                ) : null
+            }
+            {
                 loading ? (
                     <p>Loading...</p>
                 ) : errors.length > 0 ? (
@@ -138,7 +195,12 @@ export default function UniversitiesPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {
                             universities.map((u) => (
-                                <UniversityCard key={u.id} university={u}></UniversityCard>
+                                <UniversityCard
+                                    key={u.id}
+                                    university={u}
+                                    onToggleActive={handleToggleActive}
+                                    onDelete={handleDelete}
+                                ></UniversityCard>
                             ))
                         }
                     </div>
