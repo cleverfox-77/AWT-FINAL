@@ -90,6 +90,12 @@ export default function Navbar() {
                     >
                         Universities
                     </Link>
+                    <Link
+                        href="/rendering"
+                        className={linkClass(pathname.startsWith("/rendering"))}
+                    >
+                        Rendering
+                    </Link>
                     <Link href="/about" className={linkClass(pathname === "/about")}>
                         About
                     </Link>
@@ -132,6 +138,13 @@ export default function Navbar() {
                             className={linkClass(pathname.startsWith("/universities"))}
                         >
                             Universities
+                        </Link>
+                        <Link
+                            href="/rendering"
+                            onClick={closeMenu}
+                            className={linkClass(pathname.startsWith("/rendering"))}
+                        >
+                            Rendering
                         </Link>
                         <Link href="/about" onClick={closeMenu} className={linkClass(pathname === "/about")}>
                             About
