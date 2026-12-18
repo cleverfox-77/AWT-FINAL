@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { useSyncExternalStore } from "react"
+import { useState, useSyncExternalStore } from "react"
+import Button from "./Button"
 
 function subscribeAuth(callback: () => void) {
     window.addEventListener("auth-change", callback)
@@ -34,6 +35,7 @@ function getServerAuthSnapshot(): string | null {
 export default function Navbar() {
     const pathname = usePathname()
     const router = useRouter()
+    const [menuOpen, setMenuOpen] = useState<boolean>(false)
     const userEmail = useSyncExternalStore(
         subscribeAuth,
         getAuthEmailSnapshot,
@@ -44,67 +46,120 @@ export default function Navbar() {
         localStorage.removeItem("access_token")
         localStorage.removeItem("auth_user")
         window.dispatchEvent(new Event("auth-change"))
+        setMenuOpen(false)
         router.push("/login")
     }
 
+    function closeMenu() {
+        setMenuOpen(false)
+    }
+
+    function linkClass(active: boolean) {
+        return active
+            ? "font-bold underline text-black dark:text-white"
+            : "text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
+    }
+
     return (
-        <nav className="border-b border-neutral-300 bg-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-            <span className="font-bold text-lg text-black">StudyTrack BD</span>
-            <div className="flex flex-wrap items-center gap-6">
+        <nav className="border-b border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+            <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
                 <Link
                     href="/"
-                    className={pathname === "/" ? "font-bold underline text-black" : "text-neutral-600 hover:text-black"}
+                    onClick={closeMenu}
+                    className="font-bold text-lg text-brand dark:text-white hover:opacity-80 transition-opacity"
                 >
-                    Home
+                    StudyTrack BD
                 </Link>
-                <Link
-                    href="/universities"
-                    className={pathname.startsWith("/universities") ? "font-bold underline text-black" : "text-neutral-600 hover:text-black"}
-                >
-                    Universities
-                </Link>
-                <Link
-                    href="/about"
-                    className={pathname === "/about" ? "font-bold underline text-black" : "text-neutral-600 hover:text-black"}
-                >
-                    About
-                </Link>
-                <Link
-                    href="/help"
-                    className={pathname === "/help" ? "font-bold underline text-black" : "text-neutral-600 hover:text-black"}
-                >
-                    Help
-                </Link>
-                {
-                    userEmail ? (
-                        <>
-                            <span className="text-sm text-neutral-700">{userEmail}</span>
-                            <button
-                                type="button"
-                                onClick={handleLogout}
-                                className="border border-black px-3 py-1 rounded text-sm text-black"
-                            >
-                                Logout
-                            </button>
-                        </>
-                    ) : (
-                        <>
-                            <Link
-                                href="/login"
-                                className={pathname === "/login" ? "font-bold underline text-black" : "text-neutral-600 hover:text-black"}
-                            >
-                                Login
-                            </Link>
-                            <Link
-                                href="/register"
-                                className={pathname === "/register" ? "font-bold underline text-black" : "text-neutral-600 hover:text-black"}
-                            >
-                                Register
-                            </Link>
-                        </>
-                    )
-                }
+                <div className="md:hidden">
+                    <Button
+                        variant="secondary"
+                        onClick={() => setMenuOpen(!menuOpen)}
+                    >
+                        {menuOpen ? "Close" : "Menu"}
+                    </Button>
+                </div>
+                <div className="hidden md:flex items-center gap-6">
+                    <Link href="/" className={linkClass(pathname === "/")}>
+                        Home
+                    </Link>
+                    <Link
+                        href="/universities"
+                        className={linkClass(pathname.startsWith("/universities"))}
+                    >
+                        Universities
+                    </Link>
+                    <Link href="/about" className={linkClass(pathname === "/about")}>
+                        About
+                    </Link>
+                    <Link href="/help" className={linkClass(pathname === "/help")}>
+                        Help
+                    </Link>
+                    {
+                        userEmail ? (
+                            <div className="flex items-center gap-3">
+                                <span className="text-sm text-neutral-600 dark:text-neutral-400">
+                                    {userEmail}
+                                </span>
+                                <Button variant="secondary" onClick={handleLogout}>
+                                    Logout
+                                </Button>
+                            </div>
+                        ) : (
+                            <div className="flex items-center gap-4">
+                                <Link href="/login" className={linkClass(pathname === "/login")}>
+                                    Login
+                                </Link>
+                                <Link href="/register" className={linkClass(pathname === "/register")}>
+                                    Register
+                                </Link>
+                            </div>
+                        )
+                    }
+                </div>
             </div>
+            {
+                menuOpen ? (
+                    <div className="md:hidden border-t border-neutral-200 dark:border-neutral-800 px-4 py-3 flex flex-col gap-3">
+                        <Link href="/" onClick={closeMenu} className={linkClass(pathname === "/")}>
+                            Home
+                        </Link>
+                        <Link
+                            href="/universities"
+                            onClick={closeMenu}
+                            className={linkClass(pathname.startsWith("/universities"))}
+                        >
+                            Universities
+                        </Link>
+                        <Link href="/about" onClick={closeMenu} className={linkClass(pathname === "/about")}>
+                            About
+                        </Link>
+                        <Link href="/help" onClick={closeMenu} className={linkClass(pathname === "/help")}>
+                            Help
+                        </Link>
+                        {
+                            userEmail ? (
+                                <div className="flex items-center justify-between pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                                    <span className="text-sm text-neutral-600 dark:text-neutral-400">
+                                        {userEmail}
+                                    </span>
+                                    <Button variant="secondary" onClick={handleLogout}>
+                                        Logout
+                                    </Button>
+                                </div>
+                            ) : (
+                                <div className="flex flex-col gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                                    <Link href="/login" onClick={closeMenu} className={linkClass(pathname === "/login")}>
+                                        Login
+                                    </Link>
+                                    <Link href="/register" onClick={closeMenu} className={linkClass(pathname === "/register")}>
+                                        Register
+                                    </Link>
+                                </div>
+                            )
+                        }
+                    </div>
+                ) : null
+            }
         </nav>
     )
 }

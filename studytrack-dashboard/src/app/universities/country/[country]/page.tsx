@@ -18,10 +18,6 @@ function CountryUniversitiesContent() {
 
     useEffect(() => {
         async function loadByCountry() {
-            setLoading(true)
-            setErrors([])
-            setIsUnauthorized(false)
-
             try {
                 const response = await axios.get<{ data: University[] }>(
                     `${API_BASE_URL}/universities?country=${encodeURIComponent(decodedCountry)}&limit=100`,
@@ -41,19 +37,35 @@ function CountryUniversitiesContent() {
         loadByCountry()
     }, [decodedCountry])
 
+    const skeletonItems = [1, 2, 3, 4, 5, 6]
+
     return (
         <div>
-            <h1 className="text-2xl font-bold mb-2">Country: {decodedCountry}</h1>
+            <h1 className="text-2xl font-bold text-brand dark:text-white mb-2">
+                Country: {decodedCountry}
+            </h1>
             <p className="mb-4">
-                <Link href="/universities" className="underline text-black">
+                <Link
+                    href="/universities"
+                    className="underline text-black dark:text-white hover:opacity-70 transition-opacity"
+                >
                     Back to universities
                 </Link>
             </p>
             {
                 loading ? (
-                    <p>Loading...</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {
+                            skeletonItems.map((item) => (
+                                <div
+                                    key={item}
+                                    className="border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 rounded-md p-4 h-44 animate-pulse"
+                                ></div>
+                            ))
+                        }
+                    </div>
                 ) : errors.length > 0 ? (
-                    <div className="border border-red-600 text-red-700 p-4 rounded">
+                    <div className="border border-red-600 bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 p-4 rounded-md text-sm">
                         {
                             errors.map((err, index) => (
                                 <p key={index}>{err}</p>
@@ -62,7 +74,10 @@ function CountryUniversitiesContent() {
                         {
                             isUnauthorized ? (
                                 <p className="mt-2">
-                                    <Link href="/login" className="underline text-black">
+                                    <Link
+                                        href="/login"
+                                        className="underline text-black dark:text-white hover:opacity-70 transition-opacity"
+                                    >
                                         Go to Login
                                     </Link>
                                 </p>
@@ -70,7 +85,7 @@ function CountryUniversitiesContent() {
                         }
                     </div>
                 ) : universities.length === 0 ? (
-                    <p>No universities yet</p>
+                    <p className="text-neutral-600 dark:text-neutral-400">No universities yet</p>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {

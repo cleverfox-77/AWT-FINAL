@@ -1,22 +1,8 @@
 @import "tailwindcss";
 
-:root {
-  --bg-color: #ffffff;
-  --surface-color: #f5f5f5;
-  --text-color: #111111;
-  --muted-color: #525252;
-  --border-color: #d4d4d4;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-lg: 24px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --radius: 6px;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
-body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  font-family: Arial, Helvetica, sans-serif;
-  margin: 0;
+@theme {
+  --color-brand: #111111;
+  --color-brand-dark: #333333;
 }

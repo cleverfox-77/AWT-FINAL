@@ -62,20 +62,28 @@ function EditUniversityContent() {
     }
 
     if (loading) {
-        return <p>Loading...</p>
+        return (
+            <div className="max-w-lg mx-auto space-y-4">
+                <div className="h-8 w-48 bg-neutral-200 dark:bg-neutral-800 rounded animate-pulse"></div>
+                <div className="h-64 border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 rounded-md animate-pulse"></div>
+            </div>
+        )
     }
 
     if (loadErrors.length > 0 || !initialValues) {
         return (
             <div className="max-w-lg mx-auto">
-                <div className="border border-red-600 text-red-700 p-4 rounded mb-4">
+                <div className="border border-red-600 bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 p-4 rounded-md mb-4 text-sm">
                     {
                         loadErrors.map((err, index) => (
                             <p key={index}>{err}</p>
                         ))
                     }
                 </div>
-                <Link href={`/universities/${id}`} className="underline text-black">
+                <Link
+                    href={`/universities/${id}`}
+                    className="underline text-black dark:text-white hover:opacity-70 transition-opacity text-sm"
+                >
                     Back to details
                 </Link>
             </div>
@@ -84,7 +92,9 @@ function EditUniversityContent() {
 
     return (
         <div className="max-w-lg mx-auto">
-            <h1 className="text-2xl font-bold mb-4">Edit University</h1>
+            <h1 className="text-2xl font-bold text-brand dark:text-white mb-4">
+                Edit University
+            </h1>
             <UniversityForm
                 initialValues={initialValues}
                 onSubmit={handleEdit}
@@ -93,7 +103,10 @@ function EditUniversityContent() {
                 errors={submitErrors}
             ></UniversityForm>
             <p className="mt-4">
-                <Link href={`/universities/${id}`} className="underline text-black">
+                <Link
+                    href={`/universities/${id}`}
+                    className="underline text-black dark:text-white hover:opacity-70 transition-opacity text-sm"
+                >
                     Back to details
                 </Link>
             </p>

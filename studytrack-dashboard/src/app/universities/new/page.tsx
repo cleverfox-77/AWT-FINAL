@@ -32,7 +32,9 @@ export default function NewUniversityPage() {
 
     return (
         <div className="max-w-lg mx-auto">
-            <h1 className="text-2xl font-bold mb-4">Add University</h1>
+            <h1 className="text-2xl font-bold text-brand dark:text-white mb-4">
+                Add University
+            </h1>
             <UniversityForm
                 initialValues={{
                     name: "",
@@ -47,7 +49,10 @@ export default function NewUniversityPage() {
                 errors={errors}
             ></UniversityForm>
             <p className="mt-4">
-                <Link href="/universities" className="underline text-black">
+                <Link
+                    href="/universities"
+                    className="underline text-black dark:text-white hover:opacity-70 transition-opacity text-sm"
+                >
                     Back to universities
                 </Link>
             </p>
