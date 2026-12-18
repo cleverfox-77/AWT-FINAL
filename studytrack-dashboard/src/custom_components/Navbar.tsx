@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useState, useSyncExternalStore } from "react"
 import Button from "./Button"
+import ThemeToggle from "./ThemeToggle"
 
 function subscribeAuth(callback: () => void) {
     window.addEventListener("auth-change", callback)
@@ -70,7 +71,8 @@ export default function Navbar() {
                 >
                     StudyTrack BD
                 </Link>
-                <div className="md:hidden">
+                <div className="flex items-center gap-2 md:hidden">
+                    <ThemeToggle></ThemeToggle>
                     <Button
                         variant="secondary"
                         onClick={() => setMenuOpen(!menuOpen)}
@@ -94,6 +96,7 @@ export default function Navbar() {
                     <Link href="/help" className={linkClass(pathname === "/help")}>
                         Help
                     </Link>
+                    <ThemeToggle></ThemeToggle>
                     {
                         userEmail ? (
                             <div className="flex items-center gap-3">
